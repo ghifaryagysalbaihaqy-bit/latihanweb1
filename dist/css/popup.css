@@ -1,0 +1,146 @@
+/* Popup Styles */
+.pop {
+  position: relative;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+
+/* Overlay */
+.popup .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+/* Popup Content - Centered */
+.popup .popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  min-width: 300px;
+  max-width: 500px;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Popup Content Styling */
+.popup-content h2 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 24px;
+}
+
+.popup-content p {
+  margin-bottom: 20px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Controls */
+.popup-content .controls {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.popup-content .controls button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.close-btn {
+  background-color: #ccc;
+  color: #333;
+}
+
+.close-btn:hover {
+  background-color: #bbb;
+}
+
+.submit-btn {
+  background-color: #7F2020;
+  color: white;
+}
+
+.submit-btn:hover {
+  background-color: #5a1515;
+}
+
+#open-popup, #open-popup-java, #open-popup-cpp, #open-popup-dart {
+  display: block;
+  margin-top: 10px;
+  background-color: #7F2020;
+  color: white;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#open-popup:hover, #open-popup-java:hover, #open-popup-cpp:hover, #open-popup-dart:hover {
+  background-color: #a02a2a;
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.popup.activate {
+  display: block;
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .popup-content {
+    min-width: 80%;
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .popup-content h2 {
+    font-size: 20px;
+  }
+
+  .popup-content .controls {
+    flex-direction: column;
+  }
+
+  .popup-content .controls button {
+    width: 100%;
+  }
+}
